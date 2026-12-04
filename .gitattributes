@@ -1,0 +1,2 @@
+# Linux deployment assets must survive checkout on Windows without CRLF shebangs.
+deploy/* text eol=lf

@@ -1,0 +1,646 @@
+.chronicles-nav {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 24px;
+  width: fit-content;
+  max-width: 100%;
+}
+.chronicles-nav a {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  color: var(--muted);
+}
+.chronicles-nav a.active {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: clamp(300, calc(600 + var(--weight-delta)), 700);
+}
+.chronicles-nav a:hover {
+  color: var(--accent);
+}
+.philosophers-page {
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.philosophers-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 20px;
+}
+.philosophers-heading h1 {
+  font-size: calc(clamp(26px, 3.5vw, 40px) * var(--heading-scale));
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  margin: 8px 0 12px;
+  overflow-wrap: anywhere;
+}
+.philosophers-heading p {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: calc(15px * var(--interface-scale));
+  line-height: 1.6;
+  margin: 0;
+}
+.philosophers-edition {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 4px 8px;
+  color: var(--ink);
+  font-size: calc(14px * var(--interface-scale));
+}
+.philosophers-edition > span {
+  grid-column: 1 / -1;
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  color: var(--muted);
+}
+.philosopher-entry-points {
+  border-bottom: 1px solid var(--line);
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+}
+.philosopher-entry-points summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  color: var(--muted);
+}
+.philosopher-entry-points summary::-webkit-details-marker {
+  display: none;
+}
+.philosopher-entry-points summary svg {
+  transition: transform 0.18s;
+}
+.philosopher-entry-points[open] summary svg {
+  transform: rotate(180deg);
+}
+.philosopher-entry-points > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 16px;
+  padding-bottom: 8px;
+}
+.philosopher-entry-points a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--accent);
+}
+.philosopher-catalog {
+  margin-top: 20px;
+}
+.philosopher-search {
+  max-width: 600px;
+}
+.philosopher-search label {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  margin-bottom: 8px;
+}
+.philosopher-search > div {
+  position: relative;
+}
+.philosopher-search input {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 48px 12px 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: max(12px, calc(14px * var(--interface-scale)));
+}
+.philosopher-search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.philosopher-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.philosopher-search button {
+  position: absolute;
+  inset: 2px 2px 2px auto;
+  width: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.philosopher-era-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0;
+}
+.philosopher-era-select {
+  display: none;
+}
+.philosopher-era-filters button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--muted);
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+.philosopher-era-filters button[aria-pressed='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--line);
+  font-weight: clamp(300, calc(600 + var(--weight-delta)), 700);
+}
+.philosopher-era-filters button:hover {
+  color: var(--accent);
+  background: var(--surface);
+}
+.philosopher-catalog-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 0 12px;
+  color: var(--muted);
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+}
+.philosopher-index {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--line);
+}
+.philosopher-index-entry {
+  min-width: 0;
+  border-bottom: 1px solid var(--line);
+}
+.philosopher-index-entry:nth-child(odd) {
+  border-right: 1px solid var(--line);
+}
+.philosopher-index-entry > a {
+  display: flex;
+  height: 100%;
+  gap: 16px;
+  padding: 24px 20px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+.philosopher-index-entry > a:hover {
+  background: var(--surface);
+}
+.philosopher-index-number {
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 2px;
+}
+.philosopher-index-content {
+  min-width: 0;
+  width: 100%;
+}
+.philosopher-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  color: var(--muted);
+}
+.philosopher-card-meta svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+  color: var(--accent);
+}
+.philosopher-index-entry a:hover .philosopher-card-meta svg {
+  transform: translateX(3px);
+}
+.philosopher-index h2 {
+  font-family: var(--font-editorial);
+  font-size: calc(23px * var(--heading-scale));
+  line-height: 1.25;
+  margin: 12px 0 4px;
+  letter-spacing: -0.025em;
+  overflow-wrap: anywhere;
+}
+.philosopher-years {
+  color: var(--muted);
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  line-height: 1.5;
+  margin: 0;
+}
+.philosopher-card-summary {
+  font-size: calc(14px * var(--interface-scale));
+  line-height: 1.6;
+  margin: 12px 0;
+}
+.philosopher-card-tradition {
+  display: inline-block;
+  color: var(--accent);
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+}
+.philosopher-empty {
+  text-align: center;
+  padding: 40px 16px;
+}
+.philosopher-empty > svg {
+  color: var(--accent);
+  margin: 0 auto 12px;
+}
+.philosopher-empty h2 {
+  font-size: calc(22px * var(--heading-scale));
+}
+.philosopher-empty p {
+  color: var(--muted);
+  margin: 12px 0 20px;
+}
+.philosopher-editorial-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 24px 0 0;
+  color: var(--muted);
+}
+.philosopher-editorial-note svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.philosopher-editorial-note p {
+  margin: 0;
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  line-height: 1.7;
+  max-width: 760px;
+}
+.philosopher-reader {
+  max-width: 760px;
+  margin: 0 auto;
+}
+.philosopher-back {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  color: var(--muted);
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+}
+.philosopher-back:hover {
+  color: var(--accent);
+}
+.philosopher-essay {
+  margin-top: 20px;
+}
+.philosopher-essay-heading h1 {
+  font-family: var(--font-editorial);
+  font-size: calc(clamp(32px, 5vw, 52px) * var(--heading-scale));
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+.philosopher-reader h1[tabindex='-1']:focus {
+  outline: none;
+}
+.philosopher-essay-dates {
+  color: var(--muted);
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  line-height: 1.6;
+}
+.philosopher-traditions {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  padding: 0;
+  gap: 8px;
+  margin: 16px 0;
+}
+.philosopher-traditions li {
+  border: 1px solid var(--line);
+  color: var(--accent);
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+}
+.philosopher-essay-lead {
+  font-size: calc(19px * var(--text-scale));
+  line-height: 1.6;
+  margin: 20px 0 24px;
+}
+.philosopher-toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  border-block: 1px solid var(--line);
+  padding: 4px 0;
+}
+.philosopher-toc a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  color: var(--muted);
+}
+.philosopher-toc a:hover {
+  color: var(--accent);
+}
+.philosopher-prose {
+  margin-top: 32px;
+  scroll-margin-top: 84px;
+}
+.philosopher-prose h2,
+.philosopher-related h2 {
+  font-size: calc(22px * var(--heading-scale));
+  line-height: 1.3;
+  margin: 0 0 16px;
+  letter-spacing: -0.025em;
+}
+.philosopher-prose h2:has(svg) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.philosopher-prose h2 svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.philosopher-prose p {
+  font-size: calc(16px * var(--text-scale));
+  line-height: 1.8;
+  margin: 0;
+}
+.philosopher-ideas {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 24px;
+}
+.philosopher-ideas li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+}
+.philosopher-ideas li > span {
+  color: var(--accent);
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  padding-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+.philosopher-prose h3 {
+  font-size: calc(17px * var(--heading-scale));
+  margin: 0 0 8px;
+  line-height: 1.4;
+}
+.philosopher-everyday {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  border-radius: 12px;
+}
+.philosopher-everyday .philosopher-situation {
+  margin-bottom: 12px;
+  font-weight: clamp(300, calc(600 + var(--weight-delta)), 700);
+}
+.philosopher-small-note {
+  display: block;
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  color: var(--muted);
+  margin-top: 16px;
+}
+.philosopher-caution {
+  border-left: 2px solid var(--accent);
+  padding-left: 20px;
+}
+.philosopher-caution h2 {
+  font-size: calc(17px * var(--heading-scale));
+  margin-bottom: 8px;
+}
+.philosopher-reading-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  display: grid;
+  gap: 20px;
+}
+.philosopher-question {
+  border-block: 1px solid var(--line);
+  padding: 24px 0;
+}
+.philosopher-question h2 {
+  font-family: var(--font-editorial);
+  font-size: calc(26px * var(--heading-scale));
+  line-height: 1.4;
+  margin: 12px 0;
+}
+.philosopher-question p {
+  color: var(--muted);
+}
+.philosopher-question .text-button {
+  margin-top: 12px;
+  min-height: 44px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.philosopher-sources {
+  margin-top: 28px;
+  scroll-margin-top: 84px;
+}
+.philosopher-sources h2 {
+  font-size: calc(16px * var(--heading-scale));
+  line-height: 1.5;
+}
+.philosopher-sources > p {
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 8px 0;
+}
+.philosopher-sources ul {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.philosopher-sources a {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 0;
+  color: var(--accent);
+  font-size: max(12px, calc(13px * var(--interface-scale)));
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  overflow-wrap: anywhere;
+}
+.philosopher-sources a svg {
+  flex-shrink: 0;
+}
+.philosopher-related {
+  margin-top: 36px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.philosopher-related > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.philosopher-related a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+}
+.philosopher-related a:hover {
+  background: var(--surface);
+}
+.philosopher-related a > span {
+  min-width: 0;
+}
+.philosopher-related strong {
+  display: block;
+  font-size: calc(14px * var(--interface-scale));
+  overflow-wrap: anywhere;
+}
+.philosopher-related a span span {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: max(12px, calc(12px * var(--interface-scale)));
+}
+.philosopher-related svg {
+  flex-shrink: 0;
+  color: var(--accent);
+}
+@media (max-width: 767px) {
+  .philosopher-era-filters {
+    display: none;
+  }
+  .philosopher-era-select {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-block: 12px;
+    font-size: max(12px, calc(13px * var(--interface-scale)));
+  }
+  .philosopher-era-select select {
+    flex: 1;
+    width: 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+  }
+  .chronicles-nav {
+    width: 100%;
+    margin-bottom: 20px;
+  }
+  .chronicles-nav a {
+    flex: 1;
+    padding-inline: 8px;
+  }
+  .philosophers-heading {
+    display: block;
+    margin-bottom: 16px;
+  }
+  .philosophers-edition {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    font-size: max(12px, calc(12px * var(--interface-scale)));
+    color: var(--muted);
+  }
+  .philosophers-edition > span::before {
+    content: '·';
+    margin-right: 8px;
+  }
+  .philosopher-index {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .philosopher-index-entry:nth-child(odd) {
+    border-right: 0;
+  }
+  .philosopher-index-entry > a {
+    padding: 20px 4px;
+    gap: 12px;
+  }
+  .philosopher-index h2 {
+    font-size: calc(22px * var(--heading-scale));
+    margin-top: 8px;
+  }
+  .philosopher-card-summary {
+    margin-block: 8px;
+  }
+  .philosopher-reader {
+    padding-inline: 4px;
+  }
+  .philosopher-essay {
+    margin-top: 12px;
+  }
+  .philosopher-essay-lead {
+    font-size: calc(17px * var(--text-scale));
+    margin-block: 16px;
+  }
+  .philosopher-toc {
+    gap: 0 16px;
+  }
+  .philosopher-prose {
+    margin-top: 24px;
+  }
+  .philosopher-prose h2,
+  .philosopher-related h2 {
+    font-size: calc(20px * var(--heading-scale));
+  }
+  .philosopher-prose p {
+    font-size: calc(15px * var(--text-scale));
+    line-height: 1.75;
+  }
+  .philosopher-everyday {
+    padding: 16px;
+  }
+  .philosopher-related > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .philosopher-question h2 {
+    font-size: calc(24px * var(--heading-scale));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .philosopher-era-filters button,
+  .philosopher-index-entry > a,
+  .philosopher-entry-points summary svg,
+  .philosopher-card-meta svg {
+    transition: none;
+  }
+}

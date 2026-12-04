@@ -5,11 +5,20 @@ node_modules/
 # Database
 *.db
 *.db-journal
+*.db-wal
+*.db-shm
 
 # Environment
+server/.dev-jwt-secret
 .env
 .env.local
 .env.*.local
+.env.production
+*.pem
+*.key
+*.dump
+*.sql.gz
+deploy/private/
 
 # IDE
 .vscode/
@@ -32,3 +41,9 @@ build/
 # Temp
 tmp/
 temp/
+
+# Local assistant metadata and private operational files
+.serena/
+*.db.backup*
+*.sqlite
+*.sqlite3
